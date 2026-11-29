@@ -59,6 +59,52 @@ button {
   max-width: 860px;
 }
 
+.semester-banner {
+  background: linear-gradient(90deg, var(--ink), #174f8e);
+  color: white;
+  position: relative;
+  z-index: 51;
+}
+
+.semester-banner-inner {
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  max-width: 1040px;
+  padding-block: 11px;
+}
+
+.semester-banner-item {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 28px;
+}
+
+.semester-banner-item + .semester-banner-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.semester-banner-item strong {
+  color: #ffd6cc;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.semester-banner-item > span {
+  align-items: center;
+  display: flex;
+  font-size: 13px;
+  font-weight: 750;
+  gap: 8px;
+}
+
 .site-header {
   backdrop-filter: blur(16px);
   background: color-mix(in srgb, var(--cream) 90%, transparent);
@@ -4487,6 +4533,27 @@ textarea {
 }
 
 @media (max-width: 950px) {
+  .semester-banner-inner {
+    padding-inline: 16px;
+  }
+
+  .semester-banner-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 18px;
+  }
+
+  .semester-banner-item > span {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .semester-banner-item > span > span {
+    display: none;
+  }
+
   .desktop-nav {
     display: none;
   }
@@ -4621,6 +4688,25 @@ textarea {
 }
 
 @media (max-width: 680px) {
+  .semester-banner-inner {
+    gap: 8px;
+    padding-block: 9px;
+    padding-inline: 10px;
+  }
+
+  .semester-banner-item {
+    padding-inline: 10px;
+  }
+
+  .semester-banner-item strong {
+    font-size: 10px;
+  }
+
+  .semester-banner-item > span {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
   .container {
     padding-inline: 20px;
   }

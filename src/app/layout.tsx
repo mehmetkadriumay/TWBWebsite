@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Manrope, Newsreader } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { SemesterBanner } from "@/components/semester-banner";
+import { getAcademicCalendar } from "@/lib/db";
 import { getLocale } from "@/lib/i18n";
 import "./globals.css";
 
@@ -26,10 +28,14 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const locale = await getLocale();
+  const [locale, calendar] = await Promise.all([
+    getLocale(),
+    getAcademicCalendar(),
+  ]);
   return (
     <html lang={locale}>
       <body className={`${manrope.variable} ${newsreader.variable}`}>
+        <SemesterBanner calendar={calendar} locale={locale} />
         <Header locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />
